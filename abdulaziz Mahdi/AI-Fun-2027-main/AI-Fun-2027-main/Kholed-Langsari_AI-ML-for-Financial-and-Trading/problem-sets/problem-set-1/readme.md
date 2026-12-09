@@ -1,148 +1,365 @@
-Decision Trees in Machine Learning
-1. Introduction
-Machine Learning is a branch of Artificial Intelligence (AI) that enables computers to learn patterns from data and make predictions or decisions without being explicitly programmed for every situation.
+# Problem Set 1: AI and Machine Learning – 16-Week Self-Learning Syllabus
 
-One of the algorithms used in Machine Learning is the Decision Tree. It is a supervised learning algorithm that makes predictions by learning a sequence of decision rules from training data.
+## 1. Introduction
 
-This project explores how Decision Trees work, their main components, learning process, practical implementation, advantages, disadvantages, and real-world applications.
+This syllabus presents a 16-week progressive learning plan for studying Artificial Intelligence (AI) and Machine Learning (ML) through self-learning and hands-on practical activities.
 
-2. What Is a Decision Tree?
-A Decision Tree is a supervised Machine Learning algorithm that uses a tree-like structure to make decisions and predictions.
+The plan is based primarily on the book:
 
-It works by asking a series of questions about the input data. Each answer determines which path to follow until the model reaches a final prediction.
+**Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems (2019), by Aurélien Géron.**
 
-Decision Trees can be used for two main tasks:
+The main objective is to develop both theoretical knowledge and practical skills by working with datasets, Python programming, Machine Learning algorithms, and real-world projects.
 
-Classification: Predicting categories, such as Spam or Not Spam.
-Regression: Predicting numerical values, such as house prices or temperatures.
-3. Main Components of a Decision Tree
-A Decision Tree consists of several important components:
+Each weekly module follows the **Input → Process → Output (IPO)** engineering lifecycle to ensure that every learning activity produces a measurable result.
 
-Root Node: The first question and starting point of the tree.
-Decision Node: A node that asks a question and divides the data into smaller groups.
-Branch: A path representing a possible outcome of a decision.
-Leaf Node: The final node containing the prediction. It does not have additional branches.
-These components work together to create a sequence of decisions that leads to a prediction.
+## 2. Learning Objectives
 
-4. How Does a Decision Tree Work?
-A Decision Tree learns from existing training data and uses the learned patterns to make predictions on new data.
+By the end of the 16-week program, students should be able to:
 
-The general process is:
+1. Understand the fundamental concepts of Artificial Intelligence and Machine Learning.
+2. Use Python and essential Machine Learning libraries.
+3. Collect, explore, clean, and prepare datasets.
+4. Understand and implement supervised and unsupervised learning algorithms.
+5. Train, evaluate, and improve Machine Learning models.
+6. Understand the fundamentals of Neural Networks and Deep Learning.
+7. Develop practical AI and ML projects using real-world datasets.
+8. Document and present project results professionally.
 
-Receive training data containing input features and their corresponding answers.
-Examine the data to find useful questions that divide it into groups.
-Select a question that provides a good separation between the groups.
-Repeat this process to create additional decision nodes and branches.
-Stop splitting when a stopping condition is reached.
-Use the resulting tree to predict outcomes for new data.
-For example, a Decision Tree could predict whether a person will play football based on weather conditions and temperature.
+## 3. Tools and Technologies
 
-5. How Does a Decision Tree Choose Questions?
-A Decision Tree uses measurements to evaluate how effectively a question separates the data.
+The following tools and technologies will be used throughout the program:
 
-Two important measurements are:
+- **Python:** Main programming language.
+- **Jupyter Notebook:** Interactive coding and experimentation.
+- **Google Colab:** Cloud-based Python development environment.
+- **NumPy:** Numerical computing.
+- **Pandas:** Data manipulation and analysis.
+- **Matplotlib:** Data visualization.
+- **Scikit-Learn:** Machine Learning algorithms and model evaluation.
+- **TensorFlow and Keras:** Neural Networks and Deep Learning.
+- **Git and GitHub:** Version control and project documentation.
 
-Gini Impurity
-Gini Impurity measures how mixed the classes are within a group.
+## 4. Sixteen-Week Progressive Learning Plan
 
-A lower Gini value indicates a purer group.
-A value of zero means all examples in the group belong to the same class.
-The formula is:
+### Week 1: Introduction to Artificial Intelligence and Machine Learning
 
-Gini = 1 - Σ(pᵢ²)
+**Reference:** Chapter 1 – The Machine Learning Landscape
 
-Where pᵢ represents the proportion of examples belonging to class i.
+- **Input:**
+  - Basic computer knowledge.
+  - Introduction to AI and ML concepts.
+  - Simple examples of real-world applications.
 
-Entropy
-Entropy measures the uncertainty or disorder within a group.
+- **Process:**
+  - Study the differences between AI, Machine Learning, and Deep Learning.
+  - Explore supervised, unsupervised, and reinforcement learning.
+  - Understand how Machine Learning systems learn from data.
 
-Lower entropy means less uncertainty.
-Entropy is zero when all examples belong to one class.
-The formula is:
+- **Output:**
+  - A summary of fundamental AI and ML concepts.
+  - A classification of real-world AI applications.
 
-Entropy = -Σ(pᵢ × log₂(pᵢ))
+### Week 2: End-to-End Machine Learning Project
 
-Decision Trees can use these measurements to select useful splits. Gini Impurity and Entropy are commonly used criteria for classification trees.
+**Reference:** Chapter 2 – End-to-End Machine Learning Project
 
-6. Practical Example
-Consider a dataset containing the number of hours students study and their results.
+- **Input:**
+  - A sample dataset.
+  - Python, Jupyter Notebook, and Scikit-Learn.
 
-Study Hours	Result
-1	Fail
-2	Fail
-3	Fail
-5	Pass
-6	Pass
-7	Pass
-A Decision Tree can learn patterns from this dataset and use them to predict the result of a student who studies for a different number of hours.
+- **Process:**
+  - Explore a complete Machine Learning project workflow.
+  - Load and examine a dataset.
+  - Identify features and target variables.
+  - Understand training and testing datasets.
 
-This is a classification problem because the output belongs to one of two categories: Pass or Fail.
+- **Output:**
+  - A basic exploratory data analysis notebook.
+  - A documented Machine Learning project workflow.
 
-7. Python Implementation
-The following example uses Python and the Scikit-Learn library to create and train a Decision Tree classifier.
+### Week 3: Classification
 
-Install the required library
-pip install scikit-learn
-Python code
-from sklearn.tree import DecisionTreeClassifier
+**Reference:** Chapter 3 – Classification
 
-# Training data
-X = [[1], [2], [3], [5], [6], [7]]
-y = ["Fail", "Fail", "Fail", "Pass", "Pass", "Pass"]
+- **Input:**
+  - A labeled dataset, such as handwritten digit images.
+  - Python and Scikit-Learn.
 
-# Create the Decision Tree model
-model = DecisionTreeClassifier(random_state=42)
+- **Process:**
+  - Study classification problems.
+  - Implement a classification algorithm.
+  - Explore accuracy, precision, recall, and confusion matrices.
 
-# Train the model
-model.fit(X, y)
+- **Output:**
+  - A basic classification model.
+  - Model evaluation results.
 
-# Predict the result for a new student
-prediction = model.predict([[4]])
+### Week 4: Training Models
 
-# Display the prediction
-print(prediction)
-Explanation
-DecisionTreeClassifier() creates a classification model.
-X contains the input features (study hours).
-y contains the expected output labels (Pass or Fail).
-model.fit(X, y) trains the model using the training data.
-model.predict([[4]]) predicts the result for a student who studies for four hours.
-The model uses the patterns learned during training to generate a prediction for new data.
+**Reference:** Chapter 4 – Training Models
 
-8. Advantages and Disadvantages
-Advantages
-Easy to understand and interpret.
-Can be used for both classification and regression.
-Requires relatively little data preprocessing.
-Can handle numerical and categorical features when appropriately encoded or supported by the implementation.
-Disadvantages
-Can overfit the training data, especially when the tree becomes too deep.
-Small changes in training data can produce a different tree.
-Complex trees can become difficult to interpret.
-A single Decision Tree may perform less accurately than ensemble methods on some datasets.
-9. Real-World Applications
-Decision Trees are used in different industries and applications:
+- **Input:**
+  - A prepared dataset.
+  - Linear regression and polynomial regression examples.
 
-Banking: Evaluating loan applications and predicting credit risk.
-Healthcare: Supporting the classification of patient risk.
-Email Systems: Classifying emails as Spam or Not Spam.
-E-commerce: Predicting customer preferences and purchasing behavior.
-Business: Supporting decisions based on customer and business data.
-10. What I Learned
-Through this project, I learned that Decision Trees are supervised Machine Learning algorithms that make predictions using a sequence of questions and decision rules.
+- **Process:**
+  - Understand how Machine Learning models are trained.
+  - Study cost functions and gradient descent.
+  - Explore overfitting and underfitting.
 
-I also learned the difference between classification and regression, the roles of Root Nodes, Decision Nodes, Branches, and Leaf Nodes, and how training data is used to build a model.
+- **Output:**
+  - A trained regression model.
+  - A comparison of model performance.
 
-Additionally, I learned about Gini Impurity and Entropy, which help a Decision Tree select useful splits, and how to create a basic Decision Tree classifier using Python and Scikit-Learn.
+### Week 5: Support Vector Machines
 
-11. AI Tools Used
-ChatGPT (OpenAI) was used as a learning assistant throughout this project to:
+**Reference:** Chapter 5 – Support Vector Machines
 
-Understand Decision Tree concepts.
-Clarify technical terminology.
-Explore practical examples.
-Understand the Python implementation.
-Organize and review the project documentation.
-12. References
-Géron, A. (2019). Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems (2nd Edition). O'Reilly Media.
-Scikit-Learn Documentation: https://scikit-learn.org/stable/modules/tree.html
+- **Input:**
+  - A labeled classification dataset.
+  - Scikit-Learn.
+
+- **Process:**
+  - Understand the concept of Support Vector Machines.
+  - Train an SVM classification model.
+  - Experiment with different kernels.
+
+- **Output:**
+  - A working SVM model.
+  - A comparison of classification results.
+
+### Week 6: Decision Trees
+
+**Reference:** Chapter 6 – Decision Trees
+
+- **Input:**
+  - A student performance or similar classification dataset.
+  - Python and Scikit-Learn.
+
+- **Process:**
+  - Understand Root Nodes, Decision Nodes, Branches, and Leaf Nodes.
+  - Study Gini Impurity and Entropy.
+  - Train and test a Decision Tree classifier.
+  - Visualize the decision tree.
+
+- **Output:**
+  - A trained Decision Tree model.
+  - Prediction results.
+  - A decision tree visualization.
+
+### Week 7: Ensemble Learning and Random Forests
+
+**Reference:** Chapter 7 – Ensemble Learning and Random Forests
+
+- **Input:**
+  - A labeled dataset.
+  - Decision Tree and Random Forest algorithms.
+
+- **Process:**
+  - Understand ensemble learning.
+  - Study the differences between individual Decision Trees and Random Forests.
+  - Train and compare multiple models.
+
+- **Output:**
+  - A Random Forest classification model.
+  - A performance comparison between Decision Trees and Random Forests.
+
+### Week 8: Dimensionality Reduction
+
+**Reference:** Chapter 8 – Dimensionality Reduction
+
+- **Input:**
+  - A dataset containing multiple numerical features.
+  - Scikit-Learn.
+
+- **Process:**
+  - Understand the challenges of high-dimensional data.
+  - Study Principal Component Analysis (PCA).
+  - Reduce the number of features.
+  - Visualize the reduced dataset.
+
+- **Output:**
+  - A reduced-dimensional dataset.
+  - A visualization comparing the original and reduced data.
+
+### Week 9: Unsupervised Learning
+
+**Reference:** Chapter 9 – Unsupervised Learning Techniques
+
+- **Input:**
+  - An unlabeled dataset containing customer or similar records.
+  - Python and Scikit-Learn.
+
+- **Process:**
+  - Understand unsupervised learning.
+  - Explore clustering algorithms.
+  - Implement K-Means clustering.
+  - Analyze the resulting groups.
+
+- **Output:**
+  - A clustering model.
+  - A visualization of the identified groups.
+
+### Week 10: Introduction to Neural Networks
+
+**Reference:** Chapter 10 – Introduction to Artificial Neural Networks with Keras
+
+- **Input:**
+  - A simple image or classification dataset.
+  - TensorFlow and Keras.
+
+- **Process:**
+  - Understand artificial neurons and neural network layers.
+  - Study activation functions.
+  - Build a basic neural network using Keras.
+
+- **Output:**
+  - A basic neural network model.
+  - Initial training and prediction results.
+
+### Week 11: Training Deep Neural Networks
+
+**Reference:** Chapter 11 – Training Deep Neural Networks
+
+- **Input:**
+  - A labeled dataset.
+  - A neural network model.
+
+- **Process:**
+  - Study backpropagation and optimization.
+  - Understand learning rates and gradient descent.
+  - Experiment with training configurations.
+  - Monitor training performance.
+
+- **Output:**
+  - An improved neural network model.
+  - Training and validation performance results.
+
+### Week 12: Custom Models and Training with TensorFlow
+
+**Reference:** Chapter 12 – Custom Models and Training with TensorFlow
+
+- **Input:**
+  - TensorFlow.
+  - A small dataset and a basic neural network.
+
+- **Process:**
+  - Explore TensorFlow operations and tensors.
+  - Understand custom model components.
+  - Experiment with custom training operations.
+
+- **Output:**
+  - A basic custom TensorFlow model.
+  - A practical notebook demonstrating TensorFlow operations.
+
+### Week 13: Loading and Preprocessing Data
+
+**Reference:** Chapter 13 – Loading and Preprocessing Data with TensorFlow
+
+- **Input:**
+  - A raw dataset containing numerical or image data.
+  - TensorFlow data tools.
+
+- **Process:**
+  - Load datasets efficiently.
+  - Handle missing or inconsistent values.
+  - Apply preprocessing and transformation.
+  - Prepare data for model training.
+
+- **Output:**
+  - A cleaned and processed dataset.
+  - A reusable data preprocessing pipeline.
+
+### Week 14: Deep Computer Vision Using CNNs
+
+**Reference:** Chapter 14 – Deep Computer Vision Using Convolutional Neural Networks
+
+- **Input:**
+  - An image classification dataset.
+  - TensorFlow and Keras.
+
+- **Process:**
+  - Understand convolutional neural networks.
+  - Study convolution and pooling layers.
+  - Build and train a basic CNN.
+  - Evaluate image classification performance.
+
+- **Output:**
+  - A basic image classification model.
+  - Prediction examples and evaluation results.
+
+### Week 15: Sequence Processing and Natural Language Processing
+
+**Reference:** Chapters 15 and 16 – Processing Sequences Using RNNs and CNNs; Natural Language Processing with RNNs and Attention
+
+- **Input:**
+  - A text or sequence dataset.
+  - TensorFlow and Keras.
+
+- **Process:**
+  - Understand sequential data.
+  - Explore Recurrent Neural Networks (RNNs).
+  - Study basic Natural Language Processing concepts.
+  - Experiment with text classification.
+
+- **Output:**
+  - A basic text classification model.
+  - Example predictions using text input.
+
+### Week 16: Final AI and Machine Learning Project
+
+**Reference:** Integration of concepts from Chapters 1–16.
+
+- **Input:**
+  - A real-world dataset.
+  - Python and relevant Machine Learning libraries.
+  - Knowledge gained throughout the previous 15 weeks.
+
+- **Process:**
+  - Define a practical problem.
+  - Collect and prepare the required data.
+  - Select an appropriate Machine Learning algorithm.
+  - Train and evaluate the model.
+  - Analyze the results and document the project.
+
+- **Output:**
+  - A completed AI or Machine Learning project.
+  - Source code and Jupyter Notebook.
+  - Model evaluation results.
+  - A final project report and presentation.
+
+## 5. Final Project Performance Evaluation
+
+The final project will be evaluated based on the following criteria:
+
+| Evaluation Criteria | Description |
+|---|---|
+| Data Preparation | Quality of data collection and preprocessing |
+| Model Selection | Appropriateness of the selected algorithm |
+| Implementation | Correctness of the practical implementation |
+| Performance | Evaluation using suitable metrics |
+| Documentation | Quality of explanations and project organization |
+| Presentation | Ability to explain the problem, process, and results |
+
+## 6. Expected Learning Outcomes
+
+After completing the 16-week program, students are expected to have:
+
+- A fundamental understanding of Artificial Intelligence and Machine Learning.
+- Practical experience with Python and Machine Learning libraries.
+- The ability to prepare datasets and implement different algorithms.
+- Experience training and evaluating Machine Learning models.
+- Basic knowledge of Neural Networks and Deep Learning.
+- A completed practical AI/ML project suitable for a learning portfolio.
+
+## 7. Main Reference
+
+Géron, A. (2019). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems* (2nd Edition). O'Reilly Media.
+
+Book website: https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/
+
+---
+
+**Learning Approach:** Self-learning, practical experimentation, progressive project development, and weekly documentation.
+
+**Engineering Lifecycle:** Every weekly module follows Input → Process → Output (IPO) to connect theoretical learning with measurable practical results.
