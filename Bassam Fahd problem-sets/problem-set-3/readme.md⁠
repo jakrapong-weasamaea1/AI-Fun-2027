@@ -1,0 +1,148 @@
+# Problem Set 3: Environment Setup — Anaconda and KNIME
+
+**Student Name:** Bassam Fahd  
+**Course:** Artificial Intelligence Fundamentals
+
+## Part 1: Anaconda Installation
+
+### 1. Verify Conda
+Run this command in Anaconda Prompt:
+
+```bash
+conda --version
+```
+
+### 2. Create a New Environment
+
+```bash
+conda create -n aiml_env python=3.11
+conda activate aiml_env
+```
+
+### 3. Install Required Packages
+
+```bash
+conda install numpy pandas scikit-learn matplotlib jupyterlab
+```
+
+Launch JupyterLab:
+
+```bash
+jupyter lab
+```
+
+Run this Python code:
+
+```python
+import numpy as np
+import pandas as pd
+import sklearn
+import matplotlib
+
+print("NumPy:", np.__version__)
+print("Pandas:", pd.__version__)
+print("Scikit-learn:", sklearn.__version__)
+print("Matplotlib:", matplotlib.__version__)
+```
+
+### 4. Export Environment
+
+```bash
+conda env export --from-history > environment.yml
+```
+
+## Part 2: KNIME Installation
+
+1. Download KNIME Analytics Platform.
+2. Install and open KNIME.
+3. Create a workspace named `KNIME_AIML_Workspace`.
+4. Install KNIME Python Integration.
+5. Install KNIME Statistics Nodes.
+6. Restart KNIME.
+
+Official website: https://www.knime.com/downloads
+
+## Part 3: Anaconda and KNIME Integration
+
+### 1. Configure Conda
+
+Open KNIME Preferences → KNIME → Conda.
+
+Set the Anaconda installation path:
+
+```text
+C:\Users\YOUR_USERNAME\anaconda3
+```
+
+Select or detect the `aiml_env` environment.
+
+### 2. Create a Verification Workflow
+
+Workflow name: `PS3_Setup_Check`
+
+Connect three nodes:
+
+**Table Creator → Python Script → Table View**
+
+Use this sample dataset:
+
+| Number A | Number B |
+|---|---|
+| 10 | 20 |
+| 15 | 25 |
+| 30 | 40 |
+| 5 | 15 |
+| 50 | 60 |
+
+Python code (for a node template using `input_table` and `output_table`):
+
+```python
+import pandas as pd
+
+df = input_table.copy()
+df["Total"] = df["Number A"] + df["Number B"]
+output_table = df
+```
+
+Expected output:
+
+| Number A | Number B | Total |
+|---|---|---|
+| 10 | 20 | 30 |
+| 15 | 25 | 40 |
+| 30 | 40 | 70 |
+| 5 | 15 | 20 |
+| 50 | 60 | 110 |
+
+Export the workflow as `PS3_Setup_Check.knwf`.
+
+## Part 4: Conceptual Understanding
+
+### Question 1: Environment Isolation
+
+Installing all packages in the base environment is not a good practice because different projects may need different package versions. This can cause conflicts between packages. A separate environment keeps each project independent. The `environment.yml` file allows other users to recreate the same environment and install the required packages.
+
+### Question 2: Low-Code vs. Code-Based Tools
+
+KNIME is a visual tool that allows users to create workflows by connecting nodes. Python and JupyterLab allow users to write code and create customized machine learning models. KNIME is better for visual data processing and simple workflows. Python is better for complex algorithms and advanced programming tasks.
+
+### Question 3: Troubleshooting
+
+The most likely reason is that KNIME is using a different Python environment from the terminal. First, activate the correct environment:
+
+```bash
+conda activate aiml_env
+conda install scikit-learn
+```
+
+Then open KNIME Preferences and configure the Python integration to use `aiml_env`. Check that the Python executable points to the correct environment. Restart KNIME and execute the Python Script node again.
+
+## Conclusion
+
+This problem set explains how to prepare a machine learning environment using Anaconda and KNIME. Anaconda provides Python and machine learning libraries, while KNIME provides visual workflows. Connecting both tools creates a useful workspace for learning and developing machine learning projects.
+
+## Submission Checklist
+
+- [ ] PS3_Bassam_Fahd.pdf
+- [ ] environment.yml
+- [ ] PS3_Setup_Check.knwf
